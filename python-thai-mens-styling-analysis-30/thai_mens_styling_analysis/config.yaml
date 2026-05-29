@@ -1,0 +1,58 @@
+project:
+  name: thai_mens_styling_analysis
+  market: Thailand
+  category: men's styling products
+  currency: THB
+
+mode: import_csv
+
+paths:
+  input_dir: data/sample
+  output_dir: data/output
+  output_excel: data/output/final_analysis.xlsx
+  output_markdown: data/output/final_report.md
+  data_quality_report: data/output/data_quality_report.xlsx
+
+files:
+  products_raw: products_raw.csv
+  focus_link_monthly: focus_link_monthly.csv
+  top_videos: top_videos.csv
+  creators: creators.csv
+
+exchange_rate:
+  thb_to_cny: 0.21
+
+focus_competitor:
+  brand: Akuma
+  product_link: ""
+  product_name: ""
+
+report:
+  top_video_count: 30
+  chart_output_dir: data/output/charts
+
+analysis:
+  target_brand: 我们品牌
+  direct_competitors:
+    - Akuma
+    - Gatsby
+    - Lolane
+  price_bands:
+    value:
+      min: 0
+      max: 149
+    mass:
+      min: 150
+      max: 299
+    premium:
+      min: 300
+      max: 599
+    prestige:
+      min: 600
+      max: 999999
+  score_weights:
+    sales_units: 0.35
+    rating: 0.15
+    review_count: 0.15
+    channel_coverage: 0.2
+    agent_count: 0.15
